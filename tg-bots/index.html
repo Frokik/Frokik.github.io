@@ -1,7 +1,269 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BotForge — Telegram Booking Bots for Local Business</title><meta name="description" content="Telegram booking & lead bots for salons, barbershops, car washes, clinics in Lithuania, Baltics, EU. From €149 in 24h.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf5;line-height:1.55}a{color:inherit}.w{max-width:1040px;margin:auto;padding:0 20px}header{padding:70px 0 50px;text-align:center;background:radial-gradient(circle at 50% 0,#2a6df4 0,#0b1020 70%)}h1{font-size:clamp(30px,5vw,52px);margin:.2em 0}.btn{display:inline-block;padding:14px 26px;border-radius:12px;background:#29a9eb;color:#fff;text-decoration:none;font-weight:700;margin:6px}.btn.o{background:transparent;border:2px solid #29a9eb}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:30px 0}.c{background:#141b33;border:1px solid #253056;border-radius:16px;padding:24px}.p{font-size:38px;font-weight:800;color:#5cc8ff}section{padding:40px 0}code{background:#0b1020;padding:3px 7px;border-radius:6px;word-break:break-all}footer{text-align:center;padding:30px;color:#8893b3}</style></head><body>
-<header><div class="w"><p>🤖 BotForge LT/EU</p><h1>Telegram booking bot for your business — live in 24h</h1><p>For salons, barbershops, car washes, dental clinics, massage & local services in Lithuania, Latvia, Estonia and the EU. Clients book 24/7, you get instant notifications.</p><a class="btn" href="https://t.me/websprint_lt_demo_bot">▶ Test the demo bot now</a><a class="btn o" href="https://t.me/websprint_lt">Contact @websprint_lt</a></div></header>
-<section><div class="w"><h2>What the bot does</h2><div class="g"><div class="c">📅 Step-by-step booking: service, date, time, name, phone</div><div class="c">🔔 Instant owner notification in Telegram</div><div class="c">🌍 LT / EN / RU languages</div><div class="c">📊 Export to Google Sheets / CRM</div></div></div></section>
-<section><div class="w"><h2>Pricing</h2><div class="g"><div class="c"><h3>Standard</h3><div class="p">€149</div><p>Booking bot ready in 24h, your services & hours, owner alerts.</p></div><div class="c"><h3>Custom</h3><div class="p">€249</div><p>Custom flows + CRM/Google Sheets + multi-language.</p></div><div class="c"><h3>Hosting & support</h3><div class="p">€25<small>/mo</small></div><p>24/7 hosting, edits, monitoring.</p></div></div></div></section>
-<section><div class="w c"><h2>Order & pay</h2><p>1. Message <a href="https://t.me/websprint_lt">t.me/websprint_lt</a> · 2. Get your bot in 24h · 3. Pay:</p><p>⚡ Instant: <a class="btn" href="https://revolut.me/parfyonov">revolut.me/parfyonov</a></p><p>🏦 EUR SEPA: <code>LT57 3250 0074 8973 3278</code> · OLEKSANDR PARFONOV · BIC <code>REVOLT21</code> · Revolut Bank UAB, Vilnius</p><p>No Revolut yet? <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&amp;geo-redirect">Open a free account via our referral link</a>.</p></div></section>
-<footer>© 2026 BotForge by WebSprint · <a href="/">WebSprint Studio</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BotForge — Telegram Booking Bots for Local Business (LT / EU)</title>
+  <meta name="description" content="Telegram booking & lead bots for salons, barbershops, car washes, dental clinics in Lithuania, Baltics & EU. Ready in 24h from €149.">
+  <style>
+    :root{--bg:#0b1020;--card:#131b34;--border:#243159;--accent:#38bdf8;--accent2:#22c55e;--text:#eaf0fb;--muted:#9aa7c7}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .w{max-width:1080px;margin:auto;padding:0 20px}
+    nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:18px;letter-spacing:-.02em}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+    .nav-links a:hover{color:var(--accent)}
+    .lang-sw{display:flex;gap:6px}
+    .lang-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+    .lang-btn.active{background:var(--accent);color:#08101f;border-color:var(--accent)}
+    header{padding:64px 0 44px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(42,109,244,.38) 0,var(--bg) 68%)}
+    .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:14px}
+    h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 auto 14px;max-width:820px;letter-spacing:-.03em}
+    .sub{max-width:680px;margin:0 auto 26px;color:var(--muted);font-size:17px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;background:var(--accent);color:#08101f;font-weight:800;font-size:15px;cursor:pointer;border:none;transition:.15s}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn.o{background:transparent;border:1.5px solid var(--accent);color:var(--text)}
+    .btn.green{background:var(--accent2);color:#06140c}
+    .btn.sm{padding:10px 16px;font-size:14px;width:100%}
+    .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    section{padding:38px 0}
+    h2{font-size:clamp(22px,3.2vw,32px);margin:0 0 18px;letter-spacing:-.02em}
+    .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+    .c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .c.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.25)}
+    .p{font-size:38px;font-weight:800;color:var(--accent);margin:6px 0 10px}
+    .muted{color:var(--muted);font-size:14px}
+    .tg-sim{background:#0e1621;border:1px solid #2b5278;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+    .tg-head{background:#17212b;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #243447}
+    .tg-head strong{font-size:14px}
+    .tg-badge{font-size:11px;color:#4ade80;font-weight:700}
+    .tg-chat{padding:16px;min-height:230px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+    .msg{max-width:88%;padding:10px 13px;border-radius:12px;line-height:1.45}
+    .msg.bot{background:#182533;align-self:flex-start;border-bottom-left-radius:4px}
+    .msg.usr{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
+    .msg.alert{background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);align-self:stretch;max-width:100%}
+    .tg-opts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#17212b;border-top:1px solid #243447}
+    .tg-opt{background:#243447;border:1px solid #35506d;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+    .tg-opt:hover{background:#2b5278}
+    .calc-row{margin:14px 0}
+    .calc-row label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+    .calc-row input[type=range]{width:100%;accent-color:var(--accent)}
+    .roi-box{background:#0b1020;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+    .roi-val{font-size:26px;font-weight:800;color:var(--accent2)}
+    .iban-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+    code{background:#0b1020;padding:6px 10px;border-radius:8px;border:1px solid var(--border);font-size:13px;word-break:break-all}
+    .copy-btn{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+    details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+    summary{font-weight:700;cursor:pointer}
+    footer{text-align:center;padding:34px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:24px}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="w nav-in">
+    <a class="brand" href="/site/">WebSprint<span>.</span> BotForge</a>
+    <div class="nav-links">
+      <a href="/site/">WebSprint</a>
+      <a href="/tg-bots/" style="color:var(--accent);font-weight:700">BotForge</a>
+      <a href="/kit/">Kit €29</a>
+      <a href="/b2b-leads/">B2B Leads</a>
+      <a href="/ai-automation/">AI Automation</a>
+    </div>
+    <div class="lang-sw" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="lt">LT</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="w">
+    <div class="pill" data-i18n="pill">🤖 BotForge LT / EU · Live in 24 hours</div>
+    <h1 data-i18n="h1">Telegram booking bot for your business — live in 24h</h1>
+    <p class="sub" data-i18n="sub">For salons, barbershops, car washes, dental clinics, massage & local services in Lithuania, Baltics & EU. Clients book 24/7 in 30 seconds; you get instant Telegram alerts.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://t.me/websprint_lt_demo_bot" target="_blank" rel="noopener" data-i18n="cta_demo">▶ Test live demo bot</a>
+      <a class="btn o" href="https://t.me/websprint_lt?text=Hi!%20I%20want%20a%20Telegram%20booking%20bot%20for%20my%20business." target="_blank" rel="noopener" data-i18n="cta_order">Order via @websprint_lt</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="w g2">
+    <div class="tg-sim">
+      <div class="tg-head">
+        <strong>@websprint_lt_demo_bot</strong>
+        <span class="tg-badge" data-i18n="sim_badge">● Interactive preview</span>
+      </div>
+      <div class="tg-chat" id="simChat"></div>
+      <div class="tg-opts" id="simOpts"></div>
+    </div>
+
+    <div class="c">
+      <h2 style="margin-top:0" data-i18n="calc_title">Missed-booking ROI calculator</h2>
+      <p class="muted" data-i18n="calc_sub">Even 2 extra bookings/month from evening & weekend messages pay back the Standard €149 bot.</p>
+      <div class="calc-row">
+        <label><span data-i18n="calc_l1">Missed evening/weekend inquiries per week</span><strong id="vMissed">4</strong></label>
+        <input id="rMissed" type="range" min="1" max="20" value="4">
+      </div>
+      <div class="calc-row">
+        <label><span data-i18n="calc_l2">Average client ticket (€)</span><strong id="vTicket">€45</strong></label>
+        <input id="rTicket" type="range" min="15" max="200" step="5" value="45">
+      </div>
+      <div class="roi-box">
+        <div>
+          <div class="muted" data-i18n="calc_m1">Recovered / month</div>
+          <div class="roi-val" id="roiMonth">€360</div>
+        </div>
+        <div>
+          <div class="muted" data-i18n="calc_m2">Payback on €149 bot</div>
+          <div class="roi-val" id="roiPayback">13 days</div>
+        </div>
+      </div>
+      <p class="muted" style="margin:12px 0 0;font-size:12px" data-i18n="calc_note">Conservative estimate assuming 50% of missed inquiries book via 24/7 bot.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 data-i18n="feat_h">What the bot does</h2>
+    <div class="g">
+      <div class="c" data-i18n="f1">📅 <strong>30-second booking flow:</strong> service, date, time, client name & phone without phone tag.</div>
+      <div class="c" data-i18n="f2">🔔 <strong>Instant owner alert:</strong> every new booking lands directly in your Telegram chat with one-tap call/reply.</div>
+      <div class="c" data-i18n="f3">🌍 <strong>LT / EN / RU ready:</strong> serve local Lithuanian, Russian-speaking, and expat/EU clients automatically.</div>
+      <div class="c" data-i18n="f4">📊 <strong>Google Sheets / CRM sync:</strong> automatic client log so no lead is ever lost.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 data-i18n="price_h">Transparent fixed pricing</h2>
+    <div class="g">
+      <div class="c">
+        <h3>Standard</h3>
+        <div class="p">€149</div>
+        <p class="muted" data-i18n="p1">Booking bot live in 24h, your services & schedule, instant owner alerts in Telegram.</p>
+        <a class="btn sm" href="https://t.me/websprint_lt?text=Hi!%20I%20want%20the%20BotForge%20Standard%20package%20(%E2%82%AC149)." target="_blank" rel="noopener" data-i18n="p1_cta">Order Standard (€149)</a>
+      </div>
+      <div class="c featured">
+        <h3>Custom <span style="font-size:12px;color:var(--accent)">★ Most popular</span></h3>
+        <div class="p">€249</div>
+        <p class="muted" data-i18n="p2">Custom flows + Google Sheets / CRM sync + LT/EN/RU multi-language + reminders.</p>
+        <a class="btn sm" href="https://t.me/websprint_lt?text=Hi!%20I%20want%20the%20BotForge%20Custom%20package%20(%E2%82%AC249)." target="_blank" rel="noopener" data-i18n="p2_cta">Order Custom (€249)</a>
+      </div>
+      <div class="c">
+        <h3 data-i18n="p3_t">Hosting & support</h3>
+        <div class="p">€25<small style="font-size:16px">/mo</small></div>
+        <p class="muted" data-i18n="p3">24/7 cloud hosting, menu/price edits, uptime monitoring (optional — or self-host).</p>
+        <a class="btn o sm" href="https://t.me/websprint_lt?text=Hi!%20I%20want%20BotForge%20hosting%20%26%20support%20(%E2%82%AC25/mo)." target="_blank" rel="noopener" data-i18n="p3_cta">Add Hosting (€25/mo)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w c">
+    <h2 style="margin-top:0" data-i18n="pay_h">Order & pay in 3 steps</h2>
+    <p data-i18n="pay_steps">1. Message <a href="https://t.me/websprint_lt" style="color:var(--accent);font-weight:700">@websprint_lt</a> with your service list · 2. Test your bot in 24h · 3. Pay via Revolut or SEPA:</p>
+    <p><a class="btn green" href="https://revolut.me/parfyonov" target="_blank" rel="noopener">⚡ Instant Revolut: revolut.me/parfyonov</a></p>
+    <div class="iban-row">
+      <span>🏦 EUR SEPA:</span>
+      <code id="ibanCode">LT57 3250 0074 8973 3278</code>
+      <button class="copy-btn" id="copyIban" type="button" data-i18n="copy">Copy IBAN</button>
+      <span class="muted">OLEKSANDR PARFONOV · BIC <code>REVOLT21</code> · Revolut Bank UAB, Vilnius</span>
+    </div>
+    <p class="muted" style="margin-bottom:0" data-i18n="ref_line">No Revolut yet? <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&amp;geo-redirect" style="color:var(--accent);text-decoration:underline" target="_blank" rel="noopener">Open a free account via our referral link</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 data-i18n="faq_h">Quick FAQ</h2>
+    <details><summary data-i18n="q1">How fast do I get my working bot?</summary><p class="muted" data-i18n="a1">Within 24 hours after you send your services, prices, and working hours in Telegram.</p></details>
+    <details><summary data-i18n="q2">Do I need a website or paid CRM?</summary><p class="muted" data-i18n="a2">No. The bot works standalone in Telegram (link in Instagram bio, Google Maps, Facebook, QR code) and optionally writes to a free Google Sheet.</p></details>
+    <details><summary data-i18n="q3">Can I test before paying?</summary><p class="muted" data-i18n="a3">Yes — test @websprint_lt_demo_bot right now, and we also show you a live preview of your own bot before final payment.</p></details>
+  </div>
+</section>
+
+<footer>© 2026 BotForge by WebSprint Studio · <a href="/site/" style="color:var(--accent)">WebSprint</a> · <a href="https://t.me/websprint_lt" style="color:var(--accent)">@websprint_lt</a></footer>
+
+<script>
+const T={
+  en:{pill:"🤖 BotForge LT / EU · Live in 24 hours",h1:"Telegram booking bot for your business — live in 24h",sub:"For salons, barbershops, car washes, dental clinics, massage & local services in Lithuania, Baltics & EU. Clients book 24/7 in 30 seconds; you get instant Telegram alerts.",cta_demo:"▶ Test live demo bot",cta_order:"Order via @websprint_lt",sim_badge:"● Interactive preview",calc_title:"Missed-booking ROI calculator",calc_sub:"Even 2 extra bookings/month from evening & weekend messages pay back the Standard €149 bot.",calc_l1:"Missed evening/weekend inquiries per week",calc_l2:"Average client ticket (€)",calc_m1:"Recovered / month",calc_m2:"Payback on €149 bot",calc_note:"Conservative estimate assuming 50% of missed inquiries book via 24/7 bot.",feat_h:"What the bot does",f1:"📅 <strong>30-second booking flow:</strong> service, date, time, client name & phone without phone tag.",f2:"🔔 <strong>Instant owner alert:</strong> every new booking lands directly in your Telegram chat with one-tap call/reply.",f3:"🌍 <strong>LT / EN / RU ready:</strong> serve local Lithuanian, Russian-speaking, and expat/EU clients automatically.",f4:"📊 <strong>Google Sheets / CRM sync:</strong> automatic client log so no lead is ever lost.",price_h:"Transparent fixed pricing",p1:"Booking bot live in 24h, your services & schedule, instant owner alerts in Telegram.",p1_cta:"Order Standard (€149)",p2:"Custom flows + Google Sheets / CRM sync + LT/EN/RU multi-language + reminders.",p2_cta:"Order Custom (€249)",p3_t:"Hosting & support",p3:"24/7 cloud hosting, menu/price edits, uptime monitoring (optional — or self-host).",p3_cta:"Add Hosting (€25/mo)",pay_h:"Order & pay in 3 steps",pay_steps:'1. Message <a href="https://t.me/websprint_lt" style="color:var(--accent);font-weight:700">@websprint_lt</a> with your service list · 2. Test your bot in 24h · 3. Pay via Revolut or SEPA:',copy:"Copy IBAN",copied:"Copied!",ref_line:'No Revolut yet? <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&amp;geo-redirect" style="color:var(--accent);text-decoration:underline" target="_blank" rel="noopener">Open a free account via our referral link</a>.',faq_h:"Quick FAQ",q1:"How fast do I get my working bot?",a1:"Within 24 hours after you send your services, prices, and working hours in Telegram.",q2:"Do I need a website or paid CRM?",a2:"No. The bot works standalone in Telegram (link in Instagram bio, Google Maps, Facebook, QR code) and optionally writes to a free Google Sheet.",q3:"Can I test before paying?",a3:"Yes — test @websprint_lt_demo_bot right now, and we also show you a live preview of your own bot before final payment.",days:"days"},
+  ru:{pill:"🤖 BotForge LT / EU · Запуск за 24 часа",h1:"Telegram-бот для записи клиентов — готов за 24 часа",sub:"Для салонов красоты, барбершопов, автомоек, клиник, массажа и локального бизнеса в Литве, Балтии и ЕС. Клиенты записываются 24/7 за 30 секунд, вы получаете мгновенную заявку в Telegram.",cta_demo:"▶ Открыть живой демо-бот",cta_order:"Заказать в @websprint_lt",sim_badge:"● Интерактивный пример",calc_title:"Калькулятор окупаемости бота",calc_sub:"Даже 2 спасённые записи в месяц вечером или в выходные окупают тариф Standard (€149).",calc_l1:"Пропущенных обращений вечером/в выходные в неделю",calc_l2:"Средний чек клиента (€)",calc_m1:"Доп. выручка / мес",calc_m2:"Окупаемость бота €149",calc_note:"Осторожный расчёт: 50% пропущенных заявок записываются через бота 24/7.",feat_h:"Что умеет бот",f1:"📅 <strong>Запись за 30 секунд:</strong> услуга, дата, время, имя и телефон без бесконечных переписок.",f2:"🔔 <strong>Мгновенное уведомление владельцу:</strong> заявка сразу приходит вам в Telegram.",f3:"🌍 <strong>Языки LT / EN / RU:</strong> бот автоматически обслуживает клиентов на нужном языке.",f4:"📊 <strong>Выгрузка в Google Sheets / CRM:</strong> вся база клиентов сохраняется автоматически.",price_h:"Прозрачные фиксированные цены",p1:"Готовый бот записи за 24 часа: ваши услуги, график работы и уведомления в Telegram.",p1_cta:"Заказать Standard (€149)",p2:"Индивидуальный сценарий + Google Sheets / CRM + мультиязычность LT/EN/RU + напоминания.",p2_cta:"Заказать Custom (€249)",p3_t:"Хостинг и поддержка",p3:"Сервер 24/7, правки прайса/услуг и мониторинг (по желанию, можно на свой сервер).",p3_cta:"Добавить хостинг (€25/мес)",pay_h:"Заказ и оплата за 3 шага",pay_steps:'1. Напишите в <a href="https://t.me/websprint_lt" style="color:var(--accent);font-weight:700">@websprint_lt</a> список услуг · 2. Протестируйте бота через 24 часа · 3. Оплатите через Revolut или SEPA:',copy:"Копировать IBAN",copied:"Скопировано!",ref_line:'Нет Revolut? <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&amp;geo-redirect" style="color:var(--accent);text-decoration:underline" target="_blank" rel="noopener">Откройте бесплатный счёт по реферальной ссылке</a>.',faq_h:"Частые вопросы",q1:"Как быстро бот будет готов?",a1:"За 24 часа после того, как вы пришлёте список услуг, цены и график работы в Telegram.",q2:"Нужен ли сайт или платная CRM?",a2:"Нет. Бот работает прямо в Telegram (ссылка в Instagram, Google Maps, Facebook, QR-код) и бесплатно пишет заявки в Google Таблицу.",q3:"Можно проверить до оплаты?",a3:"Да — прямо сейчас откройте @websprint_lt_demo_bot, а перед финальной оплатой мы покажем живую версию вашего бота.",days:"дн."},
+  lt:{pill:"🤖 BotForge LT / EU · Paruošta per 24 val.",h1:"Telegram registracijos botas jūsų verslui — per 24 val.",sub:"Grožio salonams, kirpykloms, plovykloms, klinikoms ir paslaugų verslui Lietuvoje bei ES. Klientai registruojasi 24/7 per 30 sek., jūs iškart gaunate pranešimą.",cta_demo:"▶ Išbandyti demo botą",cta_order:"Užsakyti per @websprint_lt",sim_badge:"● Interaktyvi peržiūra",calc_title:"Atsipirkimo skaičiuoklė",calc_sub:"Net 2 papildomi klientai per mėnesį vakare ar savaitgalį atperka Standard (€149) botą.",calc_l1:"Praleistų užklausų per savaitę (vakarais/savaitgaliais)",calc_l2:"Vidutinė paslaugos kaina (€)",calc_m1:"Papildomos pajamos / mėn.",calc_m2:"€149 boto atsipirkimas",calc_note:"Konservatyvus skaičiavimas: 50% praleistų užklausų užsiregistruoja per 24/7 botą.",feat_h:"Ką daro botas",f1:"📅 <strong>Registracija per 30 sek.:</strong> paslauga, data, laikas, vardas ir telefonas.",f2:"🔔 <strong>Momentinis pranešimas savininkui:</strong> nauja registracija iškart jūsų Telegram programėlėje.",f3:"🌍 <strong>LT / EN / RU kalbos:</strong> automatiškai aptarnaukite visus klientus.",f4:"📊 <strong>Google Sheets / CRM eksportas:</strong> visi užsakymai automatiškai išsaugomi.",price_h:"Aiškios fiksuotos kainos",p1:"Registracijos botas per 24 val.: jūsų paslaugos, darbo laikas ir pranešimai.",p1_cta:"Užsakyti Standard (€149)",p2:"Individualūs srautai + Google Sheets / CRM + LT/EN/RU kalbos + priminimai.",p2_cta:"Užsakyti Custom (€249)",p3_t:"Talpinimas ir priežiūra",p3:"24/7 serveris, kainoraščio pakeitimai, stebėsena (neprivaloma).",p3_cta:"Pridėti talpinimą (€25/mėn.)",pay_h:"Užsakymas per 3 žingsnius",pay_steps:'1. Parašykite <a href="https://t.me/websprint_lt" style="color:var(--accent);font-weight:700">@websprint_lt</a> savo paslaugų sąrašą · 2. Išbandykite per 24 val. · 3. Apmokėkite Revolut arba SEPA:',copy:"Kopijuoti IBAN",copied:"Nukopijuota!",ref_line:'Neturite Revolut? <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&amp;geo-redirect" style="color:var(--accent);text-decoration:underline" target="_blank" rel="noopener">Susikurkite nemokamą paskyrą čia</a>.',faq_h:"DUK",q1:"Per kiek laiko botas bus paruoštas?",a1:"Per 24 valandas nuo tada, kai atsiųsite paslaugų sąrašą ir darbo laiką.",q2:"Ar reikalinga svetainė ar mokama CRM?",a2:"Ne. Botas veikia savarankiškai Telegram programėlėje ir nemokamai išsaugo duomenis Google Sheets.",q3:"Ar galima išbandyti prieš mokant?",a3:"Taip — išbandykite @websprint_lt_demo_bot dabar, o prieš galutinį mokėjimą parodysime jūsų boto peržiūrą.",days:"d."}
+};
+let curLang="en";
+function setLang(l){
+  curLang=l;
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(T[l][k])el.innerHTML=T[l][k];});
+  updateCalc();
+}
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+// ROI Calculator
+const rMissed=document.getElementById("rMissed"),rTicket=document.getElementById("rTicket");
+function updateCalc(){
+  const m=+rMissed.value,t=+rTicket.value;
+  document.getElementById("vMissed").textContent=m;
+  document.getElementById("vTicket").textContent="€"+t;
+  const rev=Math.round(m*4*0.5*t);
+  const days=Math.max(1,Math.round((149/Math.max(1,rev))*30));
+  document.getElementById("roiMonth").textContent="€"+rev;
+  document.getElementById("roiPayback").textContent=days+" "+T[curLang].days;
+}
+rMissed.addEventListener("input",updateCalc);
+rTicket.addEventListener("input",updateCalc);
+
+// Interactive Telegram Booking Simulator
+const simChat=document.getElementById("simChat"),simOpts=document.getElementById("simOpts");
+let simState={service:"",day:"",time:""};
+function addMsg(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;simChat.appendChild(d);simChat.scrollTop=simChat.scrollHeight;}
+function setOpts(list){simOpts.innerHTML="";list.forEach(([label,fn])=>{const b=document.createElement("button");b.className="tg-opt";b.type="button";b.textContent=label;b.onclick=fn;simOpts.appendChild(b);});}
+function resetSim(){
+  simChat.innerHTML="";simState={service:"",day:"",time:""};
+  addMsg("bot","👋 Welcome! Choose a service to book:");
+  setOpts([
+    ["✂️ Haircut — €35",()=>pickService("✂️ Haircut (€35)")],
+    ["🦷 Dental checkup — €60",()=>pickService("🦷 Dental checkup (€60)")],
+    ["🚗 Full car wash — €40",()=>pickService("🚗 Full car wash (€40)")]
+  ]);
+}
+function pickService(s){
+  simState.service=s;addMsg("usr",s);
+  addMsg("bot","📅 Great! Pick a day:");
+  setOpts([["Tomorrow",()=>pickDay("Tomorrow")],["Friday",()=>pickDay("Friday")],["Saturday",()=>pickDay("Saturday")]]);
+}
+function pickDay(d){
+  simState.day=d;addMsg("usr",d);
+  addMsg("bot","⏰ Available slots:");
+  setOpts([["10:00",()=>pickTime("10:00")],["14:30",()=>pickTime("14:30")],["18:00",()=>pickTime("18:00")]]);
+}
+function pickTime(tm){
+  simState.time=tm;addMsg("usr",tm);
+  addMsg("bot","✅ Booked! Confirmation sent to client.");
+  addMsg("alert",`🔔 <strong>Owner Telegram Alert:</strong><br>New booking: ${simState.service}<br>Slot: ${simState.day} at ${simState.time}<br>Client: +370 6XX XXXXX`);
+  setOpts([["↻ Replay demo",resetSim],["▶ Open real bot",()=>window.open("https://t.me/websprint_lt_demo_bot","_blank")]]);
+}
+resetSim();
+updateCalc();
+
+// Copy IBAN
+document.getElementById("copyIban").addEventListener("click",async()=>{
+  const btn=document.getElementById("copyIban");
+  try{await navigator.clipboard.writeText("LT573250007489733278");}catch{}
+  btn.textContent=T[curLang].copied;
+  setTimeout(()=>{btn.textContent=T[curLang].copy;},1800);
+});
+</script>
+</body>
+</html>
