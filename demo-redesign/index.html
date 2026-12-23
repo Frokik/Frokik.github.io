@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restauto — Autoservisas Vilniaus centre | Upės g. 9</title>
+  <meta name="description" content="Patikimas autoservisas Vilniaus centre (Upės g. 9). Kompiuterinė diagnostika, važiuoklės, vairo kolonėlių, generatorių remontas, kondicionierių pildymas nuo 26 €." />
+  <meta property="og:title" content="Restauto — Autoservisas Vilniaus centre" />
+  <meta property="og:description" content="Profesionalus automobilių remontas, diagnostika ir paruošimas TUVLITA techninei apžiūrai. Upės g. 9, Vilnius." />
+  <style>
+    :root{--bg:#0c111d;--card:#151d2e;--border:#23304a;--text:#f8fafc;--muted:#94a3b8;--brand:#f97316;--brand2:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .demo-bar{background:#1d4ed8;color:#fff;text-align:center;padding:8px 14px;font-size:13px;font-weight:600}
+    .demo-bar a{text-decoration:underline}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--border);background:rgba(12,17,29,.95);position:sticky;top:0;z-index:10}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:12px;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:20px}
+    .logo span{color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px;border:none;cursor:pointer}
+    .btn-brand{background:var(--brand);color:#0c111d}
+    .btn-dark{background:#1e293b;color:#fff;border:1px solid #334155}
+    .hero{padding:64px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    @media(max-width:820px){.hero{grid-template-columns:1fr}}
+    h1{font-size:clamp(30px,4.5vw,46px);line-height:1.12;margin:0 0 16px}
+    .lead{color:var(--muted);font-size:17px;margin:0 0 24px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .promo{display:inline-block;background:rgba(34,197,94,.14);color:var(--brand2);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}
+    input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#0c111d;color:#fff;margin-bottom:12px;font-size:14px}
+    .meta-row{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:18px}
+    footer{border-top:1px solid var(--border);padding:28px 0;margin-top:40px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    ⚡ DEMO KONCEPTAS: atnaujintos svetainės pavyzdys MB „Restauto servisas“ · Parengė WebSprint Studio (<a href="https://t.me/websprint_lt" target="_blank" rel="noopener">@websprint_lt</a>)
+  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">REST<span>AUTO</span> <small style="font-size:12px;color:var(--muted);font-weight:500">Vilniaus centras</small></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="tel:+37061530006" class="btn btn-brand">📞 +370 615 30006</a>
+        <a href="#registracija" class="btn btn-dark">Registruotis internetu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="promo">AKCIJA: Kondicionierių pildymas nuo 26 € (įprastai 35 €)</div>
+        <h1>Autoservisas Vilniaus centre — patikimas remontas ir diagnostika</h1>
+        <p class="lead">MB „Restauto servisas“ (Upės g. 9). Atliekame profilaktinę patikrą, paruošiame automobilius „TUVLITA“ techninei apžiūrai, remontuojame važiuoklę, elektros sistemas ir vairo kolonėles.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="tel:+37061530006" class="btn btn-brand">Skambinti dabar</a>
+          <a href="#paslaugos" class="btn btn-dark">Visos paslaugos</a>
+        </div>
+        <div class="meta-row">
+          <span>📍 Upės g. 9, Vilnius</span>
+          <span>🕒 I–V 09:00–17:00</span>
+          <span>✉️ restauto.vilnius@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="card" id="registracija">
+        <h2 style="margin:0 0 6px;font-size:20px">Greita registracija remontui</h2>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Palikite numerį — perskambinsime per 15 min.</p>
+        <form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';">
+          <input type="text" placeholder="Jūsų vardas" required />
+          <input type="tel" placeholder="+370 6XX XXXXX" required />
+          <select>
+            <option>Kompiuterinė diagnostika</option>
+            <option>Kondicionierių pildymas (nuo 26 €)</option>
+            <option>Važiuoklės remontas</option>
+            <option>Vairo kolonėlių / stiprintuvų remontas</option>
+            <option>Ratų montavimas ir balansavimas</option>
+            <option>Paruošimas TUVLITA TA</option>
+          </select>
+          <button type="submit" class="btn btn-brand" style="width:100%">Siųsti užklausą</button>
+          <div id="ok" style="display:none;color:var(--brand2);margin-top:10px;font-size:14px;font-weight:600">✓ Demo forma veikia! Užklausos gali keliauti tiesiai į jūsų Telegram ar el. paštą.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="paslaugos" style="padding:20px 0 32px">
+      <h2 style="margin:0 0 18px;font-size:26px">Pagrindinės paslaugos</h2>
+      <div class="grid">
+        <div class="card"><h3>🔧 Važiuoklės remontas</h3><p style="color:var(--muted);margin:0">Tiksli patikra ir detalių keitimas už prieinamą kainą.</p></div>
+        <div class="card"><h3>❄️ Kondicionierių pildymas</h3><p style="color:var(--muted);margin:0">Su draugų kortele nuo 26 € (įprastinė kaina 35 €).</p></div>
+        <div class="card"><h3>⚡ Elektra ir diagnostika</h3><p style="color:var(--muted);margin:0">Kompiuterinė diagnostika, generatorių ir starterių remontas.</p></div>
+        <div class="card"><h3>🛞 Ratų montavimas</h3><p style="color:var(--muted);margin:0">Greitas ratų montavimas ir balansavimas pažangia įranga.</p></div>
+        <div class="card"><h3>🚗 Vairo kolonėlės</h3><p style="color:var(--muted);margin:0">Vairo kolonėlių ir stiprintuvų profesionalus remontas.</p></div>
+        <div class="card"><h3>✅ TUVLITA ir plovykla</h3><p style="color:var(--muted);margin:0">Profilaktinė patikra, TA paruošimas ir automobilio plovykla.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>© 2026 MB „Restauto servisas“ · Upės g. 9, Vilnius · <a href="tel:+37061530006">+370 615 30006</a></div>
+      <div>Demo parengė <a href="../site/index.html" style="color:var(--brand)">WebSprint Studio</a></div>
+    </div>
+  </footer>
+</body>
+</html>

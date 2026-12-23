@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Montvela — Statybos, griovimo ir metalo konstrukcijų darbai Vilniuje</title>
+  <meta name="description" content="12+ metų patirtis ir 120+ projektų. Griovimo darbai, metalo konstrukcijos ir statybos paslaugos Vilniuje bei visoje Lietuvoje. Tel. +370 645 85290." />
+  <meta property="og:title" content="Montvela — Statybos ir metalo konstrukcijų darbai" />
+  <meta property="og:description" content="Griovimo darbai, metalo konstrukcijos ir apdaila. 12+ metų patirtis, 120+ atliktų projektų." />
+  <style>
+    :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#eab308}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .demo-bar{background:#1d4ed8;color:#fff;text-align:center;padding:8px 14px;font-size:13px;font-weight:600}
+    .demo-bar a{text-decoration:underline}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--border);background:rgba(15,23,42,.95);position:sticky;top:0;z-index:10}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:12px;flex-wrap:wrap}
+    .logo{font-weight:900;font-size:21px;letter-spacing:.03em}
+    .logo span{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px;border:none;cursor:pointer}
+    .btn-acc{background:var(--accent);color:#0f172a}
+    .btn-dark{background:transparent;color:#fff;border:1px solid var(--border)}
+    .hero{padding:56px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+    @media(max-width:820px){.hero{grid-template-columns:1fr}}
+    h1{font-size:clamp(30px,4.5vw,44px);line-height:1.14;margin:0 0 16px}
+    .lead{color:var(--muted);font-size:17px;margin:0 0 24px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+    @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+    .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+    .stat strong{display:block;font-size:24px;color:var(--accent)}
+    .stat span{font-size:12px;color:var(--muted)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:12px;font-size:14px}
+    footer{border-top:1px solid var(--border);padding:26px 0;margin-top:40px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="demo-bar">⚡ DEMO KONCEPTAS: greita atnaujinta svetainė „Montvela“ (vietoje lėto 2.1 sek. įkėlimo) · <a href="https://t.me/websprint_lt" target="_blank" rel="noopener">WebSprint Studio (@websprint_lt)</a></div>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">MONT<span>VELA</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="tel:+37064585290" class="btn btn-acc">📞 +370 645 85290</a>
+        <a href="#samata" class="btn btn-dark">Gauti sąmatą</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Statybos, griovimo ir metalo konstrukcijų darbai be kompromisų</h1>
+        <p class="lead">Atliekame visus griovimo, ardymo, demontavimo ir metalo konstrukcijų montavimo darbus Lietuvoje ir užsienyje. Laikomės sutartų terminų ir aukščiausios kokybės.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="tel:+37064585290" class="btn btn-acc">Skambinti dabar</a>
+          <a href="#paslaugos" class="btn btn-dark">Mūsų paslaugos</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>12+</strong><span>Metų patirtis</span></div>
+          <div class="stat"><strong>120+</strong><span>Projektų</span></div>
+          <div class="stat"><strong>10</strong><span>Specialistų</span></div>
+          <div class="stat"><strong>8</strong><span>Šalys</span></div>
+        </div>
+      </div>
+      <div class="card" id="samata">
+        <h2 style="margin:0 0 6px;font-size:20px">Greita darbų sąmata</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Palikite numerį — susisieksime ir įvertinsime objektą.</p>
+        <form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';">
+          <input type="text" placeholder="Jūsų vardas / įmonė" required />
+          <input type="tel" placeholder="+370 6XX XXXXX" required />
+          <select>
+            <option>Griovimo ir demontavimo darbai</option>
+            <option>Metalo konstrukcijų gamyba / montavimas</option>
+            <option>Plytelių klijavimas ir apdaila</option>
+            <option>Kiti statybos darbai</option>
+          </select>
+          <button type="submit" class="btn btn-acc" style="width:100%">Gauti kainos pasiūlymą</button>
+          <div id="ok" style="display:none;color:var(--accent);margin-top:10px;font-size:14px;font-weight:600">✓ Demo forma veikia! Užklausos gali keliauti iškart į jūsų Telegram ar el. paštą.</div>
+        </form>
+      </div>
+    </section>
+    <section id="paslaugos" style="padding:16px 0 32px">
+      <h2 style="margin:0 0 18px;font-size:26px">Pagrindinės darbų kryptys</h2>
+      <div class="grid">
+        <div class="card"><h3>🏗️ Griovimo darbai</h3><p style="color:var(--muted);margin:0">Saugus ir atsakingas ardymas — nuo smulkių patalpų iki sudėtingų statinių.</p></div>
+        <div class="card"><h3>⚙️ Metalo konstrukcijos</h3><p style="color:var(--muted);margin:0">Standartiniai ir nestandartiniai metalo konstrukcijų projektai su ilgamete patirtimi.</p></div>
+        <div class="card"><h3>🧱 Statyba ir apdaila</h3><p style="color:var(--muted);margin:0">Plytelių klijavimas, vidaus darbai ir kompleksinis objektų įrengimas.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>© 2026 Montvela · Vilnius · <a href="tel:+37064585290">+370 645 85290</a> · info@montvela.lt</div>
+      <div><a href="../index.html" style="color:var(--accent)">← Visi WebSprint Studio demo</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowPilot EU — Done-for-You AI &amp; Workflow Automation for EU SMBs</title>
+  <meta name="description" content="Fixed-price AI & workflow automation for European SMBs. Automate inquiry triage, booking reminders, and invoice follow-ups in 72 hours. €299–€499 one-time." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #182135;
+      --border: #25314d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 14px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(99,102,241,0.18), transparent 60%),
+                  radial-gradient(900px 500px at 10% 10%, rgba(56,189,248,0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 15, 25, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 49, 77, 0.7);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: #fff;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; color: #07101f;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      text-decoration: none !important;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101e; box-shadow: 0 8px 26px rgba(56,189,248,0.22);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 32px rgba(99,102,241,0.32); }
+    .btn-secondary {
+      background: var(--surface-2); color: #fff; border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #1f2b45; }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 78px 0 58px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16,185,129,0.2); }
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      line-height: 1.1; letter-spacing: -0.03em; font-weight: 850;
+      max-width: 820px; margin-bottom: 20px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #fff 0%, var(--accent) 55%, #a5b4fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.12rem; max-width: 680px; margin-bottom: 30px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      padding-top: 26px; border-top: 1px solid var(--border);
+    }
+    .trust-item strong { display: block; font-size: 1.25rem; color: #fff; }
+    .trust-item span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 66px 0; }
+    .sec-head { margin-bottom: 34px; max-width: 720px; }
+    .sec-kicker {
+      color: var(--accent); font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 10px;
+    }
+    .sec-desc { color: var(--muted); font-size: 1rem; }
+
+    /* Industries strip */
+    .industry-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.86rem; color: #cbd5e1;
+    }
+
+    /* Blueprints */
+    .blueprint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(24,33,53,0.75), rgba(18,24,38,0.95));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px;
+    }
+    .bp-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 4px 9px; border-radius: 6px;
+      background: rgba(99,102,241,0.16); color: #a5b4fc; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .card p.small { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .flow-steps { display: flex; flex-direction: column; gap: 10px; }
+    .flow-node {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(11,15,25,0.75); border: 1px solid rgba(37,49,77,0.9);
+      font-size: 0.86rem;
+    }
+    .flow-num {
+      flex: 0 0 22px; height: 22px; border-radius: 6px;
+      background: rgba(56,189,248,0.18); color: var(--accent);
+      font-weight: 700; font-size: 0.76rem; display: grid; place-items: center; margin-top: 1px;
+    }
+    .flow-arrow { text-align: center; color: var(--accent); font-size: 0.78rem; line-height: 0.6; opacity: 0.75; }
+    .bp-impact {
+      margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border);
+      font-size: 0.84rem; color: var(--green); font-weight: 600;
+    }
+
+    /* ROI Calculator */
+    .calc-box {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;
+      background: linear-gradient(135deg, rgba(18,24,38,0.98), rgba(24,33,53,0.92));
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .slider-group { margin-bottom: 22px; }
+    .slider-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 8px; font-size: 0.92rem;
+    }
+    .slider-val { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer;
+    }
+    .slider-hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .calc-results {
+      background: rgba(11,15,25,0.8); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .metric-big { margin-bottom: 18px; }
+    .metric-big label { display: block; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .metric-big .num { font-size: 2.35rem; font-weight: 850; color: var(--green); line-height: 1.1; }
+    .metric-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .metric-mini label { display: block; font-size: 0.78rem; color: var(--muted); }
+    .metric-mini strong { font-size: 1.15rem; color: #fff; }
+    .payback-note { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
+    .payback-note b { color: var(--accent); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56,189,248,0.10), rgba(18,24,38,0.98) 38%);
+      box-shadow: 0 18px 46px rgba(56,189,248,0.12);
+    }
+    .badge-pop {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101e; font-size: 0.74rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .price-amt { font-size: 2.3rem; font-weight: 850; margin: 10px 0 4px; letter-spacing: -0.03em; }
+    .price-amt span { font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+    .price-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .feat-list li { display: flex; gap: 9px; font-size: 0.9rem; color: #dbe5f4; }
+    .feat-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
+
+    /* Payment & Contact */
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .sepa-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .sepa-table td { padding: 8px 0; border-bottom: 1px solid rgba(37,49,77,0.7); }
+    .sepa-table td:first-child { color: var(--muted); width: 34%; }
+    .sepa-table td:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; }
+    .copy-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .copied { color: var(--green); font-size: 0.82rem; font-weight: 600; align-self: center; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .faq-item h4 { font-size: 0.98rem; margin-bottom: 6px; color: #fff; }
+    .faq-item p { font-size: 0.88rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0 46px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .foot-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+
+    @media (max-width: 900px) {
+      .blueprint-grid, .pricing-grid, .calc-box, .pay-grid, .faq-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-mark">FP</div>
+        <span>FlowPilot EU</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#blueprints" class="hide-sm">Blueprints</a>
+        <a href="#roi" class="hide-sm">ROI Calculator</a>
+        <a href="#pricing" class="hide-sm">Pricing</a>
+        <a href="#start" class="hide-sm">Start in 72h</a>
+        <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Telegram @websprint_lt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="pill"><span class="dot"></span> Fixed-price EU SMB automation · Live in 72 hours</div>
+        <h1>Stop losing leads &amp; hours to <span class="grad">manual inbox busywork.</span></h1>
+        <p class="hero-sub">
+          Done-for-you AI &amp; workflow automation built for high-ticket European SMBs. We connect your web forms, email, CRM, calendar, and Telegram so every inquiry gets answered in seconds—without hiring extra staff.
+        </p>
+        <div class="hero-ctas">
+          <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary">Book a 10-Min Audit on Telegram</a>
+          <a href="#roi" class="btn btn-secondary">Calculate Your Monthly Savings</a>
+          <a href="#pricing" class="btn btn-secondary">See Fixed Packages (€299–€499)</a>
+        </div>
+        <div class="industry-chips">
+          <span class="chip">🏢 Real Estate Agencies</span>
+          <span class="chip">📊 Accounting &amp; Legal Firms</span>
+          <span class="chip">🦷 Private Dental &amp; Medical Clinics</span>
+          <span class="chip">🚛 Logistics &amp; Freight</span>
+          <span class="chip">🚗 Auto Dealerships</span>
+        </div>
+        <div class="trust-grid" style="margin-top:28px;">
+          <div class="trust-item"><strong>72 Hours</strong><span>Starter Flow live &amp; tested</span></div>
+          <div class="trust-item"><strong>&lt; 60 sec</strong><span>AI lead response time, 24/7</span></div>
+          <div class="trust-item"><strong>€299 Fixed</strong><span>No €3,000 agency retainers</span></div>
+          <div class="trust-item"><strong>GDPR-Aware</strong><span>EU-hosted or your own stack</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Workflow Blueprints -->
+    <section id="blueprints">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Proven Workflow Blueprints</div>
+          <h2>Three automations that pay for themselves in week one</h2>
+          <p class="sec-desc">Each workflow runs reliably in the background using your existing tools (Gmail/Outlook, HubSpot/Pipedrive/Sheets, Google Calendar, Telegram, WhatsApp/Email).</p>
+        </div>
+
+        <div class="blueprint-grid">
+          <!-- Blueprint 1 -->
+          <div class="card">
+            <span class="bp-tag">Blueprint 01 · Sales &amp; Leads</span>
+            <h3>Instant Inquiry Triage</h3>
+            <p class="small">Built for real estate, auto dealerships, and freight brokers where the first reply wins the deal.</p>
+            <div class="flow-steps">
+              <div class="flow-node"><span class="flow-num">1</span><div><strong>Trigger:</strong> New website form submission or inbound quote email arrives.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">2</span><div><strong>AI Extract &amp; Draft:</strong> Parses budget, service type, language (EN/LT/LV/ET) &amp; sends a tailored instant reply.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">3</span><div><strong>CRM + Alert:</strong> Logs clean lead in CRM/Sheets &amp; pings the assigned rep in Telegram with 1-tap call/email.</div></div>
+            </div>
+            <div class="bp-impact">Typical result: 10× faster response · 0 dropped inquiries</div>
+          </div>
+
+          <!-- Blueprint 2 -->
+          <div class="card">
+            <span class="bp-tag">Blueprint 02 · Clinics &amp; Services</span>
+            <h3>Booking + Reminder Bot</h3>
+            <p class="small">Built for dental/medical clinics, law offices, and test-drive desks to eliminate costly no-shows.</p>
+            <div class="flow-steps">
+              <div class="flow-node"><span class="flow-num">1</span><div><strong>Trigger:</strong> Patient/client requests a visit via web form, email, or Telegram bot.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">2</span><div><strong>Confirm &amp; Sync:</strong> Confirms slot into Google/Outlook Calendar &amp; sends prep checklist automatically.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">3</span><div><strong>24h + 2h Reminders:</strong> Automated confirm/reschedule nudges + post-visit Google review request.</div></div>
+            </div>
+            <div class="bp-impact">Typical result: 35–50% fewer no-shows · 6+ hrs/wk saved</div>
+          </div>
+
+          <!-- Blueprint 3 -->
+          <div class="card">
+            <span class="bp-tag">Blueprint 03 · Finance &amp; Ops</span>
+            <h3>Invoice &amp; Document Follow-Up</h3>
+            <p class="small">Built for accounting firms, B2B agencies, and logistics teams chasing overdue invoices or monthly receipts.</p>
+            <div class="flow-steps">
+              <div class="flow-node"><span class="flow-num">1</span><div><strong>Trigger:</strong> Invoice issued or monthly accounting deadline approaching in your sheet/ERP.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">2</span><div><strong>Smart Sequence:</strong> Sends polite branded reminders at Day +3, +7, and +14 until marked paid/uploaded.</div></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node"><span class="flow-num">3</span><div><strong>Owner Digest:</strong> Weekly Telegram summary of overdue amounts &amp; instant escalation alerts.</div></div>
+            </div>
+            <div class="bp-impact">Typical result: Faster cash collection · Zero awkward manual chasing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ROI Calculator -->
+    <section id="roi">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive ROI Calculator</div>
+          <h2>See how fast automation pays for itself</h2>
+          <p class="sec-desc">Adjust your weekly inquiry/admin volume and team hourly cost to estimate monthly hours saved and exact payback days.</p>
+        </div>
+
+        <div class="calc-box">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="inquiries">Inquiries, bookings, or invoices handled / week</label>
+                <span class="slider-val" id="inquiriesVal">60 / wk</span>
+              </div>
+              <input id="inquiries" type="range" min="10" max="300" step="5" value="60" />
+              <div class="slider-hint">Emails, webform leads, appointment confirmations, or invoice follow-ups.</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="mins">Manual admin time saved per item</label>
+                <span class="slider-val" id="minsVal">8 min</span>
+              </div>
+              <input id="mins" type="range" min="3" max="25" step="1" value="8" />
+              <div class="slider-hint">Reading, replying, copying to CRM/Excel, and sending follow-up reminders.</div>
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-head">
+                <label for="rate">Fully-loaded staff hourly cost (€/hour)</label>
+                <span class="slider-val" id="rateVal">€25 / hr</span>
+              </div>
+              <input id="rate" type="range" min="12" max="80" step="1" value="25" />
+              <div class="slider-hint">Typical Baltic/EU admin, sales coordinator, or specialist cost (€18–€45/hr).</div>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div>
+              <div class="metric-big">
+                <label>Estimated Monthly Savings</label>
+                <div class="num" id="monthlySavings">€866 / mo</div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-mini">
+                  <label>Hours Freed / Month</label>
+                  <strong id="hoursSaved">34.6 hrs</strong>
+                </div>
+                <div class="metric-mini">
+                  <label>Annual Value Saved</label>
+                  <strong id="annualSavings">€10,392 / yr</strong>
+                </div>
+              </div>
+              <p class="payback-note" id="paybackText">
+                <strong>Starter Flow (€299)</strong> pays back in <b id="paybackStarter">11 days</b>.<br />
+                <strong>Growth Suite (€499)</strong> pays back in <b id="paybackGrowth">18 days</b>.
+              </p>
+            </div>
+            <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+              Automate This Workflow → @websprint_lt
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Transparent Fixed Pricing</div>
+          <h2>Simple packages built for EU SMBs</h2>
+          <p class="sec-desc">No bloated discovery retainers. Pick a fixed-scope package, pay via Revolut or EUR SEPA, and go live this week.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter Flow -->
+          <div class="price-card">
+            <h3>Starter Flow</h3>
+            <div class="price-amt">€299 <span>one-time</span></div>
+            <div class="price-sub">1 custom high-impact workflow, live in 72 hours.</div>
+            <ul class="feat-list">
+              <li>1 end-to-end automation (e.g. Email/Webform → CRM + instant AI reply + Telegram alert)</li>
+              <li>Custom AI prompt tuned to your brand &amp; language (EN / LT / LV / ET / RU)</li>
+              <li>Error-handling &amp; live test walkthrough video</li>
+              <li>You own the workflow—no vendor lock-in</li>
+              <li>14 days of post-launch adjustments included</li>
+            </ul>
+            <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener" class="btn btn-secondary">Start with Starter (€299)</a>
+          </div>
+
+          <!-- Growth Suite -->
+          <div class="price-card featured">
+            <div class="badge-pop">Most Popular</div>
+            <h3>Growth Suite</h3>
+            <div class="price-amt">€499 <span>one-time</span></div>
+            <div class="price-sub">3 connected workflows for full lead-to-cash automation.</div>
+            <ul class="feat-list">
+              <li>3 connected custom workflows (Inquiry Triage + Booking Reminders + Invoice Follow-up)</li>
+              <li>CRM / Google Sheets / Calendar / Email &amp; Telegram integration</li>
+              <li>Automated multi-step follow-up sequences so no lead goes cold</li>
+              <li>Weekly KPI digest sent straight to owner's Telegram</li>
+              <li>Delivered in 5 business days + 30 days bug-fix warranty</li>
+            </ul>
+            <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener" class="btn btn-primary">Order Growth Suite (€499)</a>
+          </div>
+
+          <!-- Care Plan -->
+          <div class="price-card">
+            <h3>Care Plan</h3>
+            <div class="price-amt">€79 <span>/ month</span></div>
+            <div class="price-sub">Optional peace-of-mind monitoring &amp; continuous tweaks.</div>
+            <ul class="feat-list">
+              <li>24/7 workflow uptime monitoring &amp; instant failure recovery</li>
+              <li>API, webhook &amp; AI model updates handled for you</li>
+              <li>Up to 2 workflow tweaks or prompt refinements per month</li>
+              <li>Priority Telegram support via @websprint_lt</li>
+              <li>Cancel anytime—zero long-term contracts</li>
+            </ul>
+            <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-secondary">Add Care Plan on Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Start & Payment -->
+    <section id="start">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Fast Onboarding</div>
+          <h2>Launch your first workflow in 72 hours</h2>
+          <p class="sec-desc">Message us on Telegram with the manual task you want eliminated, or reserve a 72-hour build slot directly via Revolut or SEPA.</p>
+        </div>
+
+        <div class="pay-grid">
+          <div class="card">
+            <h3>1. Direct Contact &amp; Instant Payment</h3>
+            <p class="small">Fastest way to kick off: send a 2-sentence description of your bottleneck on Telegram. We reply with a concrete blueprint the same day.</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+              <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary">Message @websprint_lt on Telegram</a>
+              <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener" class="btn btn-secondary">Pay Instantly via Revolut (revolut.me/parfyonov)</a>
+            </div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:14px;">
+              Include your company name &amp; package (e.g. <code>FlowPilot Starter</code>) in the payment note, then ping <a href="https://t.me/websprint_lt" target="_blank" rel="noopener">@websprint_lt</a> for onboarding.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>2. EUR SEPA Bank Transfer (Invoice Available)</h3>
+            <p class="small">Prefer a standard EU bank transfer? Send EUR via SEPA instant transfer—formal invoice issued for your accounting.</p>
+            <table class="sepa-table">
+              <tr><td>Recipient</td><td>OLEKSANDR PARFONOV</td></tr>
+              <tr><td>IBAN</td><td id="ibanVal">LT57 3250 0074 8973 3278</td></tr>
+              <tr><td>BIC / SWIFT</td><td>REVOLT21</td></tr>
+              <tr><td>Bank</td><td>Revolut Bank UAB</td></tr>
+              <tr><td>Reference</td><td>FlowPilot EU — [Your Company]</td></tr>
+            </table>
+            <div class="copy-row">
+              <button class="btn btn-secondary btn-sm" id="copyIban" type="button">Copy IBAN</button>
+              <span class="copied" id="copyMsg"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">FAQ</div>
+          <h2>Common questions from SMB owners</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Do we need to switch our CRM or email provider?</h4>
+            <p>No. We plug directly into what your team already uses—Gmail, Microsoft 365, Pipedrive, HubSpot, Google Sheets, Notion, Slack, or Telegram.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What languages can the AI reply in?</h4>
+            <p>English, Lithuanian, Latvian, Estonian, German, Polish, and Russian. The workflow auto-detects the customer's language and replies naturally.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What are the ongoing software costs?</h4>
+            <p>Most SMB workflows run for €0–€20/month in API/hosting costs on your own accounts, so you keep full control and never pay inflated SaaS markups.</p>
+          </div>
+          <div class="faq-item">
+            <h4>How do EU payments and invoicing work?</h4>
+            <p>Pay via instant EUR SEPA or Revolut. Need a fast multi-currency EUR account for your business or team? You can also open one via <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&geo-redirect" target="_blank" rel="noopener">our Revolut partner link</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-flex">
+      <div><strong>FlowPilot EU</strong> — Done-for-You AI &amp; Workflow Automation for European SMBs</div>
+      <div>
+        Telegram: <a href="https://t.me/websprint_lt" target="_blank" rel="noopener">@websprint_lt</a> ·
+        Pay: <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener">revolut.me/parfyonov</a> ·
+        <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&geo-redirect" target="_blank" rel="noopener">Revolut EUR Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const inqEl = document.getElementById("inquiries");
+      const minsEl = document.getElementById("mins");
+      const rateEl = document.getElementById("rate");
+      const inqVal = document.getElementById("inquiriesVal");
+      const minsVal = document.getElementById("minsVal");
+      const rateVal = document.getElementById("rateVal");
+      const monthlyEl = document.getElementById("monthlySavings");
+      const hoursEl = document.getElementById("hoursSaved");
+      const annualEl = document.getElementById("annualSavings");
+      const payStarter = document.getElementById("paybackStarter");
+      const payGrowth = document.getElementById("paybackGrowth");
+
+      function updateROI() {
+        const weekly = Number(inqEl.value);
+        const mins = Number(minsEl.value);
+        const rate = Number(rateEl.value);
+        const weeksPerMonth = 4.33;
+        const hoursMonth = (weekly * mins * weeksPerMonth) / 60;
+        const eurMonth = hoursMonth * rate;
+        const eurYear = eurMonth * 12;
+        const daily = eurMonth / 30;
+        const daysStarter = Math.max(1, Math.ceil(299 / daily));
+        const daysGrowth = Math.max(1, Math.ceil(499 / daily));
+
+        inqVal.textContent = weekly + " / wk";
+        minsVal.textContent = mins + " min";
+        rateVal.textContent = "€" + rate + " / hr";
+        hoursEl.textContent = hoursMonth.toFixed(1) + " hrs";
+        monthlyEl.textContent = "€" + Math.round(eurMonth).toLocaleString("en-US") + " / mo";
+        annualEl.textContent = "€" + Math.round(eurYear).toLocaleString("en-US") + " / yr";
+        payStarter.textContent = daysStarter + (daysStarter === 1 ? " day" : " days");
+        payGrowth.textContent = daysGrowth + (daysGrowth === 1 ? " day" : " days");
+      }
+
+      [inqEl, minsEl, rateEl].forEach(el => el.addEventListener("input", updateROI));
+      updateROI();
+
+      const copyBtn = document.getElementById("copyIban");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const iban = "LT573250007489733278";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(iban).then(() => {
+            copyMsg.textContent = "IBAN copied!";
+            setTimeout(() => (copyMsg.textContent = ""), 2500);
+          });
+        } else {
+          copyMsg.textContent = iban;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
