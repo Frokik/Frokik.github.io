@@ -3,175 +3,371 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WebSprint Studio — Обновление сайтов для бизнеса в ЕС за 48 часов от 149 €</title>
-  <meta name="description" content="Экспресс-редизайн сайтов, мобильная адаптация, SEO и Telegram-бот для приёма заявок за 48 часов. Бесплатное превью до оплаты. Вильнюс, Каунас, Рига и ЕС." />
+  <title>WebSprint Studio — Website Redesign in 48h from €149 | EU & Baltics</title>
+  <meta name="description" content="Express website redesign, mobile optimization, SEO & Telegram lead bot in 48 hours. Free preview before payment. Vilnius, Kaunas, Riga & EU." />
   <style>
-    :root{--bg:#0b1120;--card:#111a2e;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#10b981}
+    :root{--bg:#0b1120;--card:#111a2e;--card2:#16223b;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#10b981;--warn:#f59e0b}
     *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    a{color:inherit;text-decoration:none}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:inherit}
     .container{max-width:1080px;margin:0 auto;padding:0 20px}
-    header{position:sticky;top:0;background:rgba(11,17,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:10}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
-    .logo{font-weight:800;font-size:19px}
-    .logo span{color:var(--accent)}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:.15s}
-    .btn-primary{background:var(--accent);color:#0b1120}
-    .btn-outline{background:transparent;border:1px solid #334155;color:var(--text)}
-    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-    .hero{padding:72px 0 48px;text-align:center}
-    .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);font-size:13px;font-weight:600;margin-bottom:18px}
-    h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 18px;letter-spacing:-.03em}
-    .hero p{max-width:680px;margin:0 auto 28px;color:var(--muted);font-size:18px}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:1.1rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+    .nav-links a{text-decoration:none}
+    .nav-links a:hover{color:var(--text)}
+    .lang-sw{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+    .lang-btn{background:transparent;border:0;color:var(--muted);padding:5px 10px;border-radius:7px;font-weight:700;font-size:.8rem;cursor:pointer}
+    .lang-btn.active{background:var(--accent);color:#082f49}
+    .hero{padding:56px 0 40px;text-align:center}
+    .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:var(--accent);font-weight:700;font-size:.85rem;margin-bottom:16px}
+    h1{font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.12;margin:0 auto 16px;max-width:860px;letter-spacing:-.03em}
+    .sub{font-size:1.08rem;color:var(--muted);max-width:700px;margin:0 auto 26px}
     .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-    .grid{display:grid;gap:20px}
-    .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .12s,opacity .12s}
+    .btn:hover{transform:translateY(-1px);opacity:.95}
+    .btn-primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#082f49}
+    .btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#022c22}
+    .btn-outline{background:var(--card);border-color:var(--border);color:var(--text)}
+    .trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.88rem}
+    section{padding:38px 0}
+    h2{font-size:1.75rem;margin:0 0 8px;letter-spacing:-.02em}
+    .sec-sub{color:var(--muted);margin:0 0 22px}
+    .grid{display:grid;gap:18px}
     .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-    section{padding:44px 0}
-    h2{font-size:28px;margin:0 0 10px}
-    .sec-sub{color:var(--muted);margin:0 0 26px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
-    .card.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.3)}
-    .price{font-size:36px;font-weight:800;margin:12px 0}
-    .price span{font-size:15px;font-weight:500;color:var(--muted)}
-    ul.check{list-style:none;padding:0;margin:16px 0 24px}
-    ul.check li{padding:5px 0;color:#cbd5e1}
-    ul.check li::before{content:"✓ ";color:var(--accent2);font-weight:700}
-    .bank-box{background:#09101f;border:1px solid #1e3a5f;border-radius:14px;padding:22px}
-    .bank-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;gap:12px;flex-wrap:wrap}
-    .bank-row:last-child{border-bottom:none}
-    .bank-row span{color:var(--muted);font-size:14px}
-    .bank-row code{font-family:ui-monospace,monospace;font-size:14px;color:#e2e8f0}
-    .copy-btn{padding:5px 10px;font-size:12px;border-radius:6px;background:#1e293b;color:#e2e8f0;border:none;cursor:pointer}
-    .copy-btn:hover{background:var(--accent);color:#0b1120}
-    .ref-note{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);font-size:14px;color:#cbd5e1}
-    .ref-note a{color:#34d399;font-weight:700;text-decoration:underline}
-    footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
+    .grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+    .card.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.3),0 18px 40px rgba(0,0,0,.35)}
+    .price{font-size:2rem;font-weight:800;letter-spacing:-.03em}
+    .price span{font-size:.9rem;font-weight:500;color:var(--muted)}
+    ul.check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;color:#cbd5e1;font-size:.93rem}
+    ul.check li::before{content:"✓ ";color:var(--accent2);font-weight:800}
+    .sim-box{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:24px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+    label.field{display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--muted);font-weight:600}
+    input[type=text],select{background:#0b1120;border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:10px;font-size:.95rem}
+    .checks{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+    .chk{display:inline-flex;align-items:center;gap:8px;background:#0b1120;border:1px solid var(--border);padding:8px 12px;border-radius:10px;font-size:.88rem;cursor:pointer}
+    .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+    .metric{background:#0b1120;border:1px solid var(--border);border-radius:12px;padding:14px}
+    .metric .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    .metric .v{font-size:1.35rem;font-weight:800;margin-top:4px}
+    .demo-card{text-decoration:none;transition:border-color .15s,transform .15s}
+    .demo-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(16,185,129,.14);color:var(--accent2);width:fit-content}
+    .bank-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+    .bank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+    .bank-row:last-child{border-bottom:0}
+    .bank-row span{color:var(--muted);font-size:.88rem}
+    .bank-row code{background:#0b1120;padding:5px 9px;border-radius:8px;font-size:.88rem;color:#e2e8f0}
+    .copy-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:6px 11px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600}
+    .ref-note{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);font-size:.9rem;color:#cbd5e1}
+    .streams-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 0;border-top:1px solid var(--border);margin-top:16px}
+    .streams-bar a{font-size:.84rem;color:var(--muted);text-decoration:none;padding:6px 11px;border:1px solid var(--border);border-radius:8px}
+    .streams-bar a:hover{color:var(--text);border-color:var(--accent)}
+    footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.88rem;text-align:center}
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="logo">Web<span>Sprint</span> Studio</div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <a href="../demos/index.html" class="btn btn-outline" style="padding:8px 14px;font-size:13px">4 живых демо</a>
-        <a href="#pricing" class="btn btn-outline" style="padding:8px 14px;font-size:13px">Цены</a>
-        <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 16px;font-size:13px">Telegram @websprint_lt</a>
-      </div>
+      <a class="brand" href="#top">⚡ WebSprint <span>Studio</span></a>
+      <nav class="nav-links">
+        <a href="#estimator" data-i18n="nav_est">Калькулятор</a>
+        <a href="#demos" data-i18n="nav_demos">Примеры</a>
+        <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+        <a href="#payment" data-i18n="nav_pay">Оплата</a>
+        <div class="lang-sw" role="group" aria-label="Language">
+          <button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">RU</button>
+          <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+          <button class="lang-btn" onclick="setLang('lt')" id="btn-lt">LT</button>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="top" class="container">
     <section class="hero">
-      <div class="pill">Вильнюс · Каунас · Рига · ЕС · Запуск за 48 часов</div>
-      <h1>Обновим сайт вашего бизнеса за 48 часов — сначала бесплатное превью</h1>
-      <p>Убираем медленную загрузку, сломанную мобильную версию и ошибки SEO. Подключаем мгновенную запись клиентов через телефон и Telegram-бота. Вы платите только после того, как увидите готовый прототип.</p>
+      <div class="badge" data-i18n="hero_badge">⚡ Запуск за 48 часов · Бесплатное превью до оплаты · ЕС и Балтия</div>
+      <h1 data-i18n="hero_h1">Обновим сайт вашего бизнеса за 48 часов — от 149 €</h1>
+      <p class="sub" data-i18n="hero_sub">Устаревший сайт теряет до 60% мобильных заявок. Делаем быстрый адаптивный редизайн, базовое SEO и Telegram-бота для заявок. Сначала показываем живое превью — потом оплата.</p>
       <div class="cta-row">
-        <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary">Получить бесплатный аудит в Telegram</a>
-        <a href="../demos/index.html" class="btn btn-outline">Посмотреть 4 примера редизайна</a>
+        <a href="#estimator" class="btn btn-primary" data-i18n="cta_est">🔍 Рассчитать потери заявок (30 сек)</a>
+        <a href="https://t.me/websprint_lt?text=Hi!%20I%20want%20a%20free%2048h%20website%20redesign%20preview." target="_blank" rel="noopener" class="btn btn-green" data-i18n="cta_tg">💬 Бесплатное превью в Telegram</a>
+        <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="cta_rev">💳 Оплата Revolut</a>
+      </div>
+      <div class="trust">
+        <span data-i18n="t1">✓ Фиксированная цена в EUR</span>
+        <span data-i18n="t2">✓ Бесплатный HTTPS-хостинг</span>
+        <span data-i18n="t3">✓ Счёт EUR SEPA / Revolut</span>
+      </div>
+    </section>
+
+    <section id="estimator">
+      <div class="sim-box">
+        <h2 data-i18n="est_h2">Экспресс-оценка сайта и потерь заявок</h2>
+        <p class="sec-sub" data-i18n="est_sub">Укажите сайт и текущие проблемы — получите расчёт потерь и готовый бриф в Telegram в 1 клик.</p>
+        <div class="form-grid">
+          <label class="field">
+            <span data-i18n="lbl_url">Ваш сайт (или домен)</span>
+            <input type="text" id="siteUrl" placeholder="example.lt" value="" oninput="updateEst()" />
+          </label>
+          <label class="field">
+            <span data-i18n="lbl_niche">Ниша бизнеса</span>
+            <select id="niche" onchange="updateEst()">
+              <option value="dental" data-i18n="opt_dental">Клиника / стоматология / бьюти</option>
+              <option value="service" data-i18n="opt_service">Локальный сервис / авто / ремонт</option>
+              <option value="b2b" data-i18n="opt_b2b">Строительство / B2B / логистика</option>
+              <option value="ecom" data-i18n="opt_ecom">Магазин / кейтеринг / HoReCa</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="lbl_avg">Средний чек клиента (€)</span>
+            <input type="text" id="avgCheck" value="180" oninput="updateEst()" />
+          </label>
+        </div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="cMobile" checked onchange="updateEst()" /> <span data-i18n="chk_mobile">Плохая мобильная версия</span></label>
+          <label class="chk"><input type="checkbox" id="cSlow" checked onchange="updateEst()" /> <span data-i18n="chk_slow">Медленная загрузка / старый дизайн</span></label>
+          <label class="chk"><input type="checkbox" id="cCta" checked onchange="updateEst()" /> <span data-i18n="chk_cta">Нет кнопки Telegram/WhatsApp</span></label>
+          <label class="chk"><input type="checkbox" id="cSeo" onchange="updateEst()" /> <span data-i18n="chk_seo">Нет SEO-тегов / HTTPS</span></label>
+        </div>
+        <div class="res-grid">
+          <div class="metric">
+            <div class="k" data-i18n="m_score">Индекс конверсии</div>
+            <div class="v" id="outScore" style="color:var(--warn)">42 / 100</div>
+          </div>
+          <div class="metric">
+            <div class="k" data-i18n="m_lost">Потери выручки / мес</div>
+            <div class="v" id="outLost" style="color:#f87171">~1 440 €</div>
+          </div>
+          <div class="metric">
+            <div class="k" data-i18n="m_pkg">Рекомендуемый пакет</div>
+            <div class="v" id="outPkg" style="color:var(--accent2)">149 € · 48ч</div>
+          </div>
+        </div>
+        <div class="cta-row" style="justify-content:flex-start">
+          <a id="estTgBtn" href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="est_cta">🚀 Отправить бриф в Telegram и получить бесплатное превью</a>
+        </div>
       </div>
     </section>
 
     <section id="demos">
-      <h2>Примеры живых редизайнов (4 ниши)</h2>
-      <p class="sec-sub">Сделаны на основе нашего реального техаудита 60 компаний в Вильнюсе, Каунасе и Риге:</p>
-      <div class="grid grid-2">
-        <a href="../demo-redesign/index.html" class="card">
-          <div style="color:var(--accent);font-size:13px;font-weight:700">Автосервис · Вильнюс</div>
-          <h3 style="margin:6px 0">MB „Restauto servisas“</h3>
-          <p style="color:var(--muted);margin:0;font-size:14px">Быстрый сайт с формой записи и кликабельным телефоном (убраны ошибки вёрстки и опечатка в заголовке).</p>
+      <h2 data-i18n="demos_h2">Живые примеры редизайна (Балтия и ЕС)</h2>
+      <p class="sec-sub" data-i18n="demos_sub">Нажмите на любую карточку, чтобы открыть готовый рабочий прототип.</p>
+      <div class="grid grid-3">
+        <a class="card demo-card" href="../demos/denta-kaunas/">
+          <span class="tag">Dental · LT</span>
+          <h3>Denta Kaunas</h3>
+          <p style="color:var(--muted);margin:0;font-size:.9rem" data-i18n="d1">Современная стоматология: запись за 2 клика, прайс, мобильный CTA.</p>
         </a>
-        <a href="../demos/denta-kaunas/index.html" class="card">
-          <div style="color:var(--accent);font-size:13px;font-weight:700">Стоматология · Каунас</div>
-          <h3 style="margin:6px 0">Odontologijos klinika „Denta“</h3>
-          <p style="color:var(--muted);margin:0;font-size:14px">Чистый мобильный дизайн (~6 КБ) вместо 342 КБ Wix-шаблона без SEO и адаптивности.</p>
+        <a class="card demo-card" href="../demos/maisto-filosofija/">
+          <span class="tag">Catering · LT</span>
+          <h3>Maisto Filosofija</h3>
+          <p style="color:var(--muted);margin:0;font-size:.9rem" data-i18n="d2">Кейтеринг и банкеты: меню, быстрый расчёт, мгновенный переход в мессенджер.</p>
         </a>
-        <a href="../demos/maisto-filosofija/index.html" class="card">
-          <div style="color:var(--accent);font-size:13px;font-weight:700">Кейтеринг · Вильнюс</div>
-          <h3 style="margin:6px 0">Maisto Filosofija</h3>
-          <p style="color:var(--muted);margin:0;font-size:14px">Премиальный HTTPS-лендинг с категориями меню и быстрым расчётом банкета.</p>
-        </a>
-        <a href="../demos/montvela/index.html" class="card">
-          <div style="color:var(--accent);font-size:13px;font-weight:700">Строительство · Вильнюс</div>
-          <h3 style="margin:6px 0">Montvela</h3>
-          <p style="color:var(--muted);margin:0;font-size:14px">Мгновенная загрузка вместо 2.1 сек, блок доверия (12+ лет, 120+ проектов) и форма сметы.</p>
+        <a class="card demo-card" href="../demos/montvela/">
+          <span class="tag">B2B · Construction</span>
+          <h3>Montvela</h3>
+          <p style="color:var(--muted);margin:0;font-size:.9rem" data-i18n="d3">Монтаж и сервис: чёткий оффер, доверие, форма расчёта сметы.</p>
         </a>
       </div>
     </section>
 
     <section id="pricing">
-      <h2>Прозрачные пакеты без скрытых платежей</h2>
-      <p class="sec-sub">Фиксированная цена в евро. Выставляем счёт (EUR SEPA).</p>
+      <h2 data-i18n="pr_h2">Прозрачные пакеты без скрытых платежей</h2>
+      <p class="sec-sub" data-i18n="pr_sub">Фиксированная цена в евро. Оплата по EUR SEPA или мгновенно через Revolut.</p>
       <div class="grid grid-3">
         <div class="card">
-          <div style="color:var(--muted);font-weight:600">Старт</div>
-          <h3>Технический аудит + план</h3>
-          <div class="price">49 € <span>/ разово</span></div>
+          <div style="color:var(--muted);font-weight:600" data-i18n="p1_k">Старт</div>
+          <h3 data-i18n="p1_t">Технический аудит + план</h3>
+          <div class="price">49 € <span data-i18n="p1_u">/ разово</span></div>
           <ul class="check">
-            <li>Разбор скорости, мобильной версии и SEO</li>
-            <li>Конкретный список ошибок и потерь конверсии</li>
-            <li>Готово за 24 часа</li>
+            <li data-i18n="p1_1">Разбор скорости, мобильной версии и SEO</li>
+            <li data-i18n="p1_2">Конкретный список ошибок и потерь конверсии</li>
+            <li data-i18n="p1_3">Готово за 24 часа</li>
           </ul>
-          <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;justify-content:center">Заказать в Telegram</a>
+          <a href="https://t.me/websprint_lt?text=Hi!%20I%20want%20to%20order%20the%2049%20EUR%20Technical%20Audit%20%2B%20Plan." target="_blank" rel="noopener" class="btn btn-outline" style="width:100%" data-i18n="p1_btn">Заказать аудит за 49 €</a>
         </div>
 
         <div class="card featured">
-          <div style="color:var(--accent);font-weight:700">ХИТ · ЗАПУСК ЗА 48 ЧАСОВ</div>
-          <h3>Экспресс-редизайн сайта</h3>
-          <div class="price">149 € <span>/ за 48 часов</span></div>
+          <div style="color:var(--accent);font-weight:700" data-i18n="p2_k">ХИТ · ЗАПУСК ЗА 48 ЧАСОВ</div>
+          <h3 data-i18n="p2_t">Экспресс-редизайн сайта</h3>
+          <div class="price">149 € <span data-i18n="p2_u">/ за 48 часов</span></div>
           <ul class="check">
-            <li>Современный быстрый адаптивный сайт/лендинг</li>
-            <li>Кликабельный телефон, форма заявки, мессенджеры</li>
-            <li>Базовое SEO (title, description, H1, OpenGraph, HTTPS)</li>
-            <li>Бесплатный хостинг (Cloudflare Pages / Netlify)</li>
+            <li data-i18n="p2_1">Современный быстрый адаптивный сайт/лендинг</li>
+            <li data-i18n="p2_2">Кликабельный телефон, форма заявки, мессенджеры</li>
+            <li data-i18n="p2_3">Базовое SEO (title, description, H1, OpenGraph, HTTPS)</li>
+            <li data-i18n="p2_4">Бесплатный хостинг (GitHub Pages / Cloudflare Pages)</li>
           </ul>
-          <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center">Заказать за 149 €</a>
+          <a href="https://t.me/websprint_lt?text=Hi!%20I%20want%20to%20order%20the%20149%20EUR%2048h%20Express%20Website%20Redesign." target="_blank" rel="noopener" class="btn btn-primary" style="width:100%" data-i18n="p2_btn">Заказать редизайн за 149 €</a>
         </div>
 
         <div class="card">
-          <div style="color:var(--accent2);font-weight:600">Максимум заявок</div>
-          <h3>Сайт + Telegram-бот заявок</h3>
-          <div class="price">249 € <span>/ + 25 €/мес опц.</span></div>
+          <div style="color:var(--accent2);font-weight:700" data-i18n="p3_k">МАКСИМУМ ЗАЯВОК</div>
+          <h3 data-i18n="p3_t">Сайт + Telegram-бот заявок</h3>
+          <div class="price">299 € <span data-i18n="p3_u">/ за 72 часа</span></div>
           <ul class="check">
-            <li>Всё из пакета «Экспресс-редизайн»</li>
-            <li>Мультиязычность (LT / RU / EN)</li>
-            <li>Telegram-бот для приёма заявок и записи 24/7</li>
-            <li>Мгновенные уведомления владельцу в Telegram</li>
+            <li data-i18n="p3_1">Всё из пакета «Экспресс-редизайн»</li>
+            <li data-i18n="p3_2">Telegram-бот: автоприём заявок и прайс 24/7</li>
+            <li data-i18n="p3_3">Мгновенные уведомления владельцу в Telegram</li>
+            <li data-i18n="p3_4">Мультиязычность (RU / EN / LT)</li>
           </ul>
-          <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;justify-content:center">Обсудить в Telegram</a>
+          <a href="https://t.me/websprint_lt?text=Hi!%20I%20want%20to%20order%20the%20299%20EUR%20Website%20%2B%20Telegram%20Lead%20Bot%20bundle." target="_blank" rel="noopener" class="btn btn-green" style="width:100%" data-i18n="p3_btn">Заказать комплекс за 299 €</a>
         </div>
       </div>
     </section>
 
     <section id="payment">
-      <h2>Реквизиты для оплаты (EUR SEPA / Revolut)</h2>
-      <p class="sec-sub">Оплата после согласования демо-превью. В назначении платежа укажите название компании или номер счёта.</p>
+      <h2 data-i18n="pay_h2">Оплата в EUR (Revolut / SEPA)</h2>
+      <p class="sec-sub" data-i18n="pay_sub">Оплачивайте после согласования превью: мгновенно по ссылке Revolut или банковским переводом EUR SEPA.</p>
+      <div style="margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="pay_rev_btn">⚡ Мгновенная оплата Revolut (revolut.me/parfyonov)</a>
+        <a href="https://t.me/websprint_lt" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="pay_inv_btn">📄 Запросить счёт в Telegram</a>
+      </div>
       <div class="bank-box">
-        <div class="bank-row"><span>Получатель (Beneficiary)</span><code>OLEKSANDR PARFONOV</code><button class="copy-btn" onclick="copyText('OLEKSANDR PARFONOV',this)">Копировать</button></div>
-        <div class="bank-row"><span>IBAN (EUR SEPA)</span><code>LT57 3250 0074 8973 3278 · Instant Revolut: <a href="https://revolut.me/parfyonov" target="_blank" rel="noopener">revolut.me/parfyonov</a></code><button class="copy-btn" onclick="copyText('LT573250007489733278',this)">Копировать</button></div>
-        <div class="bank-row"><span>BIC / SWIFT</span><code>REVOLT21</code><button class="copy-btn" onclick="copyText('REVOLT21',this)">Копировать</button></div>
-        <div class="bank-row"><span>Банк</span><code>Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania</code></div>
-        <div class="bank-row"><span>Correspondent BIC (международный SWIFT)</span><code>CHASDEFX</code></div>
+        <div class="bank-row"><span>Beneficiary</span><code>OLEKSANDR PARFONOV</code><button class="copy-btn" onclick="copyText('OLEKSANDR PARFONOV',this)">Copy</button></div>
+        <div class="bank-row"><span>IBAN (EUR SEPA)</span><code>LT57 3250 0074 8973 3278</code><button class="copy-btn" onclick="copyText('LT573250007489733278',this)">Copy</button></div>
+        <div class="bank-row"><span>BIC / SWIFT</span><code>REVOLT21</code><button class="copy-btn" onclick="copyText('REVOLT21',this)">Copy</button></div>
+        <div class="bank-row"><span>Bank</span><code>Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania</code></div>
+        <div class="bank-row"><span>Correspondent BIC</span><code>CHASDEFX</code></div>
       </div>
       <div class="ref-note">
-        💳 <strong>Удобная оплата в евро без комиссий через Revolut:</strong> если у вас ещё нет аккаунта, вы можете открыть его по <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&geo-redirect" target="_blank" rel="noopener">партнёрской ссылке Revolut</a> — переводы в EUR проходят мгновенно.
+        💳 <strong data-i18n="ref_strong">Удобная оплата в евро без комиссий через Revolut:</strong> <span data-i18n="ref_txt">откройте аккаунт по</span> <a href="https://revolut.com/referral/?referral-code=oleksa_fc_r3mq!DEC1-26-VR-AT-AE&geo-redirect" target="_blank" rel="noopener" style="color:var(--accent)">Revolut referral link</a>.
+      </div>
+      <div class="streams-bar">
+        <a href="../tg-bots/">🤖 BotForge Telegram Bots</a>
+        <a href="../kit/">📦 Client-Getter Kit (€29)</a>
+        <a href="../b2b-leads/">📊 BalticLeads B2B Packs</a>
+        <a href="../ai-automation/">⚙️ FlowPilot EU AI Automation</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      WebSprint Studio · Вильнюс, Литва · Telegram: <a href="https://t.me/websprint_lt" style="color:var(--accent)">@websprint_lt</a>
+      WebSprint Studio · Vilnius, Lithuania · Telegram: <a href="https://t.me/websprint_lt" style="color:var(--accent)">@websprint_lt</a> · Revolut: <a href="https://revolut.me/parfyonov" style="color:var(--accent)">@parfyonov</a>
     </div>
   </footer>
 
   <script>
+    const T = {
+      ru: {
+        nav_est:"Калькулятор", nav_demos:"Примеры", nav_pricing:"Тарифы", nav_pay:"Оплата",
+        hero_badge:"⚡ Запуск за 48 часов · Бесплатное превью до оплаты · ЕС и Балтия",
+        hero_h1:"Обновим сайт вашего бизнеса за 48 часов — от 149 €",
+        hero_sub:"Устаревший сайт теряет до 60% мобильных заявок. Делаем быстрый адаптивный редизайн, базовое SEO и Telegram-бота для заявок. Сначала показываем живое превью — потом оплата.",
+        cta_est:"🔍 Рассчитать потери заявок (30 сек)", cta_tg:"💬 Бесплатное превью в Telegram", cta_rev:"💳 Оплата Revolut",
+        t1:"✓ Фиксированная цена в EUR", t2:"✓ Бесплатный HTTPS-хостинг", t3:"✓ Счёт EUR SEPA / Revolut",
+        est_h2:"Экспресс-оценка сайта и потерь заявок", est_sub:"Укажите сайт и текущие проблемы — получите расчёт потерь и готовый бриф в Telegram в 1 клик.",
+        lbl_url:"Ваш сайт (или домен)", lbl_niche:"Ниша бизнеса", lbl_avg:"Средний чек клиента (€)",
+        opt_dental:"Клиника / стоматология / бьюти", opt_service:"Локальный сервис / авто / ремонт", opt_b2b:"Строительство / B2B / логистика", opt_ecom:"Магазин / кейтеринг / HoReCa",
+        chk_mobile:"Плохая мобильная версия", chk_slow:"Медленная загрузка / старый дизайн", chk_cta:"Нет кнопки Telegram/WhatsApp", chk_seo:"Нет SEO-тегов / HTTPS",
+        m_score:"Индекс конверсии", m_lost:"Потери выручки / мес", m_pkg:"Рекомендуемый пакет",
+        est_cta:"🚀 Отправить бриф в Telegram и получить бесплатное превью",
+        demos_h2:"Живые примеры редизайна (Балтия и ЕС)", demos_sub:"Нажмите на любую карточку, чтобы открыть готовый рабочий прототип.",
+        d1:"Современная стоматология: запись за 2 клика, прайс, мобильный CTA.",
+        d2:"Кейтеринг и банкеты: меню, быстрый расчёт, мгновенный переход в мессенджер.",
+        d3:"Монтаж и сервис: чёткий оффер, доверие, форма расчёта сметы.",
+        pr_h2:"Прозрачные пакеты без скрытых платежей", pr_sub:"Фиксированная цена в евро. Оплата по EUR SEPA или мгновенно через Revolut.",
+        p1_k:"Старт", p1_t:"Технический аудит + план", p1_u:"/ разово", p1_1:"Разбор скорости, мобильной версии и SEO", p1_2:"Конкретный список ошибок и потерь конверсии", p1_3:"Готово за 24 часа", p1_btn:"Заказать аудит за 49 €",
+        p2_k:"ХИТ · ЗАПУСК ЗА 48 ЧАСОВ", p2_t:"Экспресс-редизайн сайта", p2_u:"/ за 48 часов", p2_1:"Современный быстрый адаптивный сайт/лендинг", p2_2:"Кликабельный телефон, форма заявки, мессенджеры", p2_3:"Базовое SEO (title, description, H1, OpenGraph, HTTPS)", p2_4:"Бесплатный хостинг (GitHub Pages / Cloudflare Pages)", p2_btn:"Заказать редизайн за 149 €",
+        p3_k:"МАКСИМУМ ЗАЯВОК", p3_t:"Сайт + Telegram-бот заявок", p3_u:"/ за 72 часа", p3_1:"Всё из пакета «Экспресс-редизайн»", p3_2:"Telegram-бот: автоприём заявок и прайс 24/7", p3_3:"Мгновенные уведомления владельцу в Telegram", p3_4:"Мультиязычность (RU / EN / LT)", p3_btn:"Заказать комплекс за 299 €",
+        pay_h2:"Оплата в EUR (Revolut / SEPA)", pay_sub:"Оплачивайте после согласования превью: мгновенно по ссылке Revolut или банковским переводом EUR SEPA.",
+        pay_rev_btn:"⚡ Мгновенная оплата Revolut (revolut.me/parfyonov)", pay_inv_btn:"📄 Запросить счёт в Telegram",
+        ref_strong:"Удобная оплата в евро без комиссий через Revolut:", ref_txt:"откройте аккаунт по"
+      },
+      en: {
+        nav_est:"Estimator", nav_demos:"Live Demos", nav_pricing:"Pricing", nav_pay:"Payment",
+        hero_badge:"⚡ 48h Delivery · Free Preview Before Payment · EU & Baltics",
+        hero_h1:"Upgrade Your Business Website in 48 Hours — from €149",
+        hero_sub:"An outdated site loses up to 60% of mobile inquiries. We ship a fast responsive redesign, core SEO, and a Telegram lead bot. See a live preview first — pay only if you like it.",
+        cta_est:"🔍 Estimate Lost Leads (30 sec)", cta_tg:"💬 Get Free Preview on Telegram", cta_rev:"💳 Pay via Revolut",
+        t1:"✓ Fixed EUR pricing", t2:"✓ Free HTTPS hosting", t3:"✓ EUR SEPA invoice / Revolut",
+        est_h2:"Instant Website Audit & Lost-Leads Estimator", est_sub:"Enter your site and current bottlenecks to see estimated monthly losses and send a pre-filled brief to Telegram in 1 click.",
+        lbl_url:"Your website (or domain)", lbl_niche:"Business niche", lbl_avg:"Avg. client value (€)",
+        opt_dental:"Clinic / Dental / Beauty", opt_service:"Local Service / Auto / Repair", opt_b2b:"Construction / B2B / Logistics", opt_ecom:"Shop / Catering / HoReCa",
+        chk_mobile:"Weak mobile layout", chk_slow:"Slow speed / outdated UI", chk_cta:"No Telegram/WhatsApp CTA", chk_seo:"Missing SEO tags / HTTPS",
+        m_score:"Conversion Score", m_lost:"Est. Lost Revenue / mo", m_pkg:"Recommended Package",
+        est_cta:"🚀 Send Brief to Telegram & Get Free Preview",
+        demos_h2:"Live Redesign Demos (Baltics & EU)", demos_sub:"Click any card to inspect a live responsive prototype.",
+        d1:"Modern dental clinic: 2-click booking, clear pricing, mobile-first CTA.",
+        d2:"Catering & events: visual menu, quick quote flow, instant messenger CTA.",
+        d3:"B2B installation & service: clear offer, trust blocks, estimate form.",
+        pr_h2:"Transparent Fixed-Price Packages", pr_sub:"Fixed EUR pricing. Pay via instant Revolut link or EUR SEPA transfer.",
+        p1_k:"Starter", p1_t:"Technical Audit + Action Plan", p1_u:"/ one-time", p1_1:"Speed, mobile UX, and SEO breakdown", p1_2:"Prioritized list of conversion leaks", p1_3:"Delivered in 24 hours", p1_btn:"Order Audit — €49",
+        p2_k:"POPULAR · 48H DELIVERY", p2_t:"Express Website Redesign", p2_u:"/ in 48 hours", p2_1:"Fast modern responsive website/landing page", p2_2:"Click-to-call, lead form, messenger buttons", p2_3:"Core SEO (title, meta, H1, OpenGraph, HTTPS)", p2_4:"Free static hosting (GitHub / Cloudflare Pages)", p2_btn:"Order Redesign — €149",
+        p3_k:"MAX CONVERSION", p3_t:"Website + Telegram Lead Bot", p3_u:"/ in 72 hours", p3_1:"Everything in Express Redesign", p3_2:"24/7 Telegram bot for quotes & bookings", p3_3:"Instant lead alerts to owner's Telegram", p3_4:"Multilingual support (EN / RU / LT)", p3_btn:"Order Bundle — €299",
+        pay_h2:"Payment in EUR (Revolut / SEPA)", pay_sub:"Pay after approving your preview: instant via Revolut or standard EUR SEPA transfer.",
+        pay_rev_btn:"⚡ Instant Revolut Pay (revolut.me/parfyonov)", pay_inv_btn:"📄 Request Invoice on Telegram",
+        ref_strong:"Zero-fee EUR payments via Revolut:", ref_txt:"open an account via"
+      },
+      lt: {
+        nav_est:"Skaičiuoklė", nav_demos:"Pavyzdžiai", nav_pricing:"Kainos", nav_pay:"Apmokėjimas",
+        hero_badge:"⚡ Per 48 val. · Nemokama peržiūra prieš mokėjimą · LT ir ES",
+        hero_h1:"Atnaujinsime jūsų verslo svetainę per 48 val. — nuo 149 €",
+        hero_sub:"Pasenusi svetainė praranda iki 60% mobiliųjų užklausų. Sukuriame greitą mobiliąją versiją, bazinį SEO ir Telegram užklausų botą. Pirmiausia parodome gyvą peržiūrą.",
+        cta_est:"🔍 Skaičiuoti prarastas užklausas", cta_tg:"💬 Nemokama peržiūra Telegram", cta_rev:"💳 Apmokėti Revolut",
+        t1:"✓ Fiksuota kaina EUR", t2:"✓ Nemokamas HTTPS hostingas", t3:"✓ EUR SEPA / Revolut",
+        est_h2:"Greitas svetainės vertinimas", est_sub:"Įveskite svetainę ir problemas — akimirksniu matysite praradimus ir išsiųsite užklausą per Telegram.",
+        lbl_url:"Jūsų svetainė (domenas)", lbl_niche:"Verslo sritis", lbl_avg:"Vidutinė užsakymo vertė (€)",
+        opt_dental:"Klinika / odontologija / grožis", opt_service:"Paslaugos / autoservisas / remontas", opt_b2b:"Statyba / B2B / logistika", opt_ecom:"Parduotuvė / maitinimas / HoReCa",
+        chk_mobile:"Prasta mobilioji versija", chk_slow:"Lėtas krovimas / senas dizainas", chk_cta:"Nėra Telegram/WhatsApp mygtuko", chk_seo:"Trūksta SEO / HTTPS",
+        m_score:"Konversijos indeksas", m_lost:"Prarandamos pajamos / mėn", m_pkg:"Rekomenduojamas paketas",
+        est_cta:"🚀 Siųsti užklausą į Telegram ir gauti peržiūrą",
+        demos_h2:"Gyvi atnaujinimo pavyzdžiai", demos_sub:"Paspauskite ant bet kurios kortelės ir peržiūrėkite gyvą prototipą.",
+        d1:"Šiuolaikinė klinika: registracija 2 paspaudimais, kainoraštis, mobilus CTA.",
+        d2:"Maitinimas ir renginiai: meniu, greitas užklausos pateikimas.",
+        d3:"B2B montavimas ir servisas: aiškus pasiūlymas, sąmatos forma.",
+        pr_h2:"Aiškios kainos be paslėptų mokesčių", pr_sub:"Fiksuota kaina eurais. Mokėjimas per Revolut arba EUR SEPA.",
+        p1_k:"Startas", p1_t:"Techninis auditas + planas", p1_u:"/ vienkartinis", p1_1:"Greičio, mobiliosios versijos ir SEO analizė", p1_2:"Konkretus klaidų sąrašas", p1_3:"Paruošta per 24 val.", p1_btn:"Užsakyti auditą — 49 €",
+        p2_k:"POPULIARIAUSIAS · 48 VAL.", p2_t:"Greitas svetainės atnaujinimas", p2_u:"/ per 48 val.", p2_1:"Moderni, greita, mobilioji svetainė", p2_2:"Skambučio, formos ir žinučių mygtukai", p2_3:"Bazinis SEO (title, meta, H1, HTTPS)", p2_4:"Nemokamas hostingas (GitHub / Cloudflare)", p2_btn:"Užsakyti atnaujinimą — 149 €",
+        p3_k:"MAKSIMALI KONVERSIJA", p3_t:"Svetainė + Telegram botas", p3_u:"/ per 72 val.", p3_1:"Viskas iš 149 € paketo", p3_2:"24/7 Telegram botas užklausoms", p3_3:"Momentiniai pranešimai savininkui", p3_4:"Daugiakalbystė (LT / EN / RU)", p3_btn:"Užsakyti paketą — 299 €",
+        pay_h2:"Apmokėjimas EUR (Revolut / SEPA)", pay_sub:"Mokėkite patvirtinę peržiūrą: akimirksniu per Revolut arba EUR SEPA pavedimu.",
+        pay_rev_btn:"⚡ Momentinis Revolut mokėjimas", pay_inv_btn:"📄 Gauti sąskaitą per Telegram",
+        ref_strong:"Patogus mokėjimas EUR be komisinių per Revolut:", ref_txt:"atidarykite paskyrą per"
+      }
+    };
+    let curLang = 'ru';
+    function setLang(l) {
+      curLang = l;
+      document.documentElement.lang = l;
+      ['ru','en','lt'].forEach(x => document.getElementById('btn-'+x).classList.toggle('active', x===l));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (T[l][k]) el.textContent = T[l][k];
+      });
+      updateEst();
+    }
+    function updateEst() {
+      const url = (document.getElementById('siteUrl').value || '').trim() || 'my-website.eu';
+      const niche = document.getElementById('niche').value;
+      const avg = Math.max(20, parseInt(document.getElementById('avgCheck').value, 10) || 180);
+      const issues = [];
+      let penalty = 0;
+      if (document.getElementById('cMobile').checked) { penalty += 22; issues.push('mobile'); }
+      if (document.getElementById('cSlow').checked) { penalty += 18; issues.push('speed/UI'); }
+      if (document.getElementById('cCta').checked) { penalty += 18; issues.push('no messenger CTA'); }
+      if (document.getElementById('cSeo').checked) { penalty += 14; issues.push('SEO/HTTPS'); }
+      const score = Math.max(22, 100 - penalty);
+      const lostLeads = Math.max(2, Math.round(penalty / 7));
+      const lostEur = lostLeads * avg;
+      const pkg = penalty >= 55 ? '299 € (Site + TG Bot)' : penalty >= 25 ? '149 € (48h Redesign)' : '49 € (24h Audit)';
+      document.getElementById('outScore').textContent = score + ' / 100';
+      document.getElementById('outLost').textContent = '~' + lostEur.toLocaleString('en-US') + ' €';
+      document.getElementById('outPkg').textContent = pkg;
+      const msg = `Hi! Free preview request via WebSprint Estimator:\nSite: ${url}\nNiche: ${niche}\nIssues: ${issues.join(', ') || 'audit'}\nScore: ${score}/100 | Package: ${pkg}`;
+      document.getElementById('estTgBtn').href = 'https://t.me/websprint_lt?text=' + encodeURIComponent(msg);
+    }
     function copyText(txt, btn) {
       navigator.clipboard?.writeText(txt);
       const old = btn.textContent;
-      btn.textContent = "Скопировано!";
-      setTimeout(() => btn.textContent = old, 1500);
+      btn.textContent = '✓';
+      setTimeout(() => btn.textContent = old, 1400);
     }
+    updateEst();
   </script>
 </body>
 </html>
